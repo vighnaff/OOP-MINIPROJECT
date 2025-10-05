@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+class Car {
+protected:
+    string brand;
+    string model;
+    int price;
+
+public:
+    Car(string b, string m, int p) {
+        brand = b;
+        model = m;
+        price = p;
+    }
+
+    virtual void showDetails() {
+        cout << "Brand: " << brand << "\nModel: " << model << "\nPrice: ₹" << price << endl;
+    }
+};
+
+class ElectricCar : public Car {
+    int batteryLife;
+
+public:
+    ElectricCar(string b, string m, int p, int battery)
+        : Car(b, m, p) {
+        batteryLife = battery;
+    }
+
+    void showDetails() override {
+        cout << "⚡ Electric Car Details ⚡\n";
+        Car::showDetails();
+        cout << "Battery Life: " << batteryLife << " hrs\n";
+    }
+};
+
+int main() {
+    ElectricCar e1("Tesla", "Model S", 7000000, 12);
+    e1.showDetails();
+    return 0;
+}
